@@ -18,6 +18,7 @@ Development logs, Architecture Decision Records (ADRs), RFCs, and milestone jour
 | [0010](logs/0010-multimodal-image-input.md) | 2026-12-15 | Multimodal Image Input (Clipboard Paste, File Picker, Drag-and-Drop & Vision Protocols) | [#1](https://github.com/CeteFall/dive/pull/1) |
 | [0011](logs/0011-workspace-panels-custom-keybindings-and-turn-minimap.md) | 2026-12-15 | Workspace Panels (Bottom Terminal & Git Changes), Custom Keybindings, Hover Metadata & Turn Minimap | [#1](https://github.com/CeteFall/dive/pull/1) |
 | [0012](logs/0012-composer-triggers-and-unified-model-effort-bar.md) | 2026-12-15 | Composer Triggers (`@ files`, `$ skills`, `/ commands`) & Unified Model/Effort Bar | [#1](https://github.com/CeteFall/dive/pull/1) |
+| [0013](logs/0013-sidebar-session-search-and-action-bar.md) | 2026-12-15 | Sidebar Session Search & Action Bar | [#1](https://github.com/CeteFall/dive/pull/1) |
 
 ## Conventions
 
