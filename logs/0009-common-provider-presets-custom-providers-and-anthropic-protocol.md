@@ -43,6 +43,7 @@ Expanded Dive's multi-provider system end-to-end across all workspace layers (`d
   - Added a dedicated **Add Provider** section in `Settings → Models` with category filter pills (`All`, `Cloud`, `Gateways`, `Local`), a 2-column grid of all 15 common presets (showing `Added` checkmarks and `Anthropic` protocol badges), and a prominent **`+ Custom Provider`** card.
   - Added an **API Protocol** segmented switcher (`OpenAI Compatible` | `Anthropic Messages`) and a **`Fetch Models`** button with spinner animation + clickable discovered-model toggle chips in the provider form.
   - Added protocol/custom/local status badges on configured provider cards and a quick **`+ Add Provider...`** action in the composer's Provider/Model popover.
+  - Simplified the sidebar header to match T3-style navigation: removed the inline folder-grouping toggle icon from the sidebar header (leaving only `Projects` + `+` in Projects view, and a clean `Sessions` label in Sessions view), and moved `Sidebar view` (`Projects` | `Sessions`) into a dedicated segmented control under `Settings → General → Sidebar` (defaulting to `Projects`).
 
 ## Verification
 
