@@ -23,6 +23,7 @@ Development logs, Architecture Decision Records (ADRs), RFCs, and milestone jour
 | [0015](logs/0015-modularize-and-compress-dive-ui.md) | 2026-12-15 | Modularize & Compress `dive-ui` Architecture | [#1](https://github.com/CeteFall/dive/pull/1) |
 | [0016](logs/0016-responsive-workspace-context-card.md) | 2026-12-15 | Responsive Workspace Context Card & Top-Right Panel Controls | [#1](https://github.com/CeteFall/dive/pull/1) |
 | [0017](logs/0017-t3-style-settled-sidebar-view.md) | 2026-12-16 | T3-Style Settled Sidebar View (`Working` Cards, `Settled` List & Pagination) | [#1](https://github.com/CeteFall/dive/pull/1) |
+| [0018](logs/0018-harness-reliability-briefs-and-merged-tool-groups.md) | 2026-12-16 | Harness Reliability, Unlimited Step Loop, Progress Briefs & Merged Tool Groups | [#1](https://github.com/CeteFall/dive/pull/1) |
 
 ## Conventions
 
