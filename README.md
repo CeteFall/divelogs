@@ -20,6 +20,7 @@ Development logs, Architecture Decision Records (ADRs), RFCs, and milestone jour
 | [0012](logs/0012-composer-triggers-and-unified-model-effort-bar.md) | 2026-12-15 | Composer Triggers (`@ files`, `$ skills`, `/ commands`) & Unified Model/Effort Bar | [#1](https://github.com/CeteFall/dive/pull/1) |
 | [0013](logs/0013-sidebar-session-search-and-action-bar.md) | 2026-12-15 | Sidebar Session Search & Action Bar | [#1](https://github.com/CeteFall/dive/pull/1) |
 | [0014](logs/0014-ui-functional-audit-and-bugfixes.md) | 2026-12-15 | UI/UX Functional Audit, Live E2E Verification & Bug Fixes | [#1](https://github.com/CeteFall/dive/pull/1) |
+| [0015](logs/0015-modularize-and-compress-dive-ui.md) | 2026-12-15 | Modularize & Compress `dive-ui` Architecture | [#1](https://github.com/CeteFall/dive/pull/1) |
 
 ## Conventions
 
