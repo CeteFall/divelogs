@@ -16,6 +16,7 @@ Development logs, Architecture Decision Records (ADRs), RFCs, and milestone jour
 | [0008](logs/0008-projects-no-project-mode-and-session-loading-states.md) | 2026-12-15 | Project Support, No-Project Mode, Fresh Launch & Session Loading States | [#1](https://github.com/CeteFall/dive/pull/1) |
 | [0009](logs/0009-common-provider-presets-custom-providers-and-anthropic-protocol.md) | 2026-12-15 | Common Provider Presets, Custom Providers, Anthropic Protocol & Live Model Discovery | [#1](https://github.com/CeteFall/dive/pull/1) |
 | [0010](logs/0010-multimodal-image-input.md) | 2026-12-15 | Multimodal Image Input (Clipboard Paste, File Picker, Drag-and-Drop & Vision Protocols) | [#1](https://github.com/CeteFall/dive/pull/1) |
+| [0011](logs/0011-workspace-panels-custom-keybindings-and-turn-minimap.md) | 2026-12-15 | Workspace Panels (Bottom Terminal & Git Changes), Custom Keybindings, Hover Metadata & Turn Minimap | [#1](https://github.com/CeteFall/dive/pull/1) |
 
 ## Conventions
 
