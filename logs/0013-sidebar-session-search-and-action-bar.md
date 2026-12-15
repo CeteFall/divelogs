@@ -18,10 +18,14 @@ Added live **Session Search** and a streamlined sidebar action bar matching the 
   - Works seamlessly across both `Projects` (auto-expanding matching groups and hiding unrelated groups) and `Sessions` views, as well as auto-expanding matching archived sessions.
   - Pressing `Enter` in the search input jumps straight into the first matching session and focuses the composer; pressing `Esc` clears the search and returns focus to the composer.
 
+### Relative Last-Active Time on Session Rows (`crates/dive-ui/src/app.rs`)
+- Added `format_relative_active_time` (`now` / `5m` / `1h` / `3d` / `2w` / `2mo` / `1y`) derived from `ThreadSummary.updated_at` (which `dive-store` updates on every appended event).
+- Each sidebar session row now shows its compact relative active time right-aligned by default, seamlessly swapping to the `...` action menu trigger on hover (or while the menu is open) to keep the sidebar calm and uncluttered.
+
 ### Customizable Shortcut (`crates/dive-ui/src/keybindings.rs`)
 - Added `KeybindingAction::SearchSessions` (default `cmd-f` / `⌘F`), wired to `FocusSessionSearch` (auto-expands the sidebar if collapsed and focuses the search bar) and editable in `Settings → Shortcuts`.
 
 ## Verification
 
-- Added unit test `app::tests::session_search_matches_title_project_path_and_id`.
-- Verified `cargo test --workspace` (34 passed, 0 failed, 1 live-endpoint ignored) and `cargo build -p dive-cli -p dive-ui` with zero warnings in `dive-ui`.
+- Added unit tests `app::tests::session_search_matches_title_project_path_and_id` and `app::tests::formats_compact_relative_active_time`.
+- Verified `cargo test -p dive-ui` (5 passed, 0 failed) and `cargo build -p dive-ui` with zero warnings.
