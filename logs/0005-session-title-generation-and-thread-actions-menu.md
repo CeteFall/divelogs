@@ -3,7 +3,7 @@ id: 0005
 date: 2026-12-15
 title: DeepSeek Session Title Generation, Thread Actions Menu & Settings Modal
 status: completed
-dive_pr: pending
+dive_pr: https://github.com/CeteFall/dive/pull/1
 ---
 
 # 0005 — DeepSeek Session Title Generation, Thread Actions Menu & Settings Modal

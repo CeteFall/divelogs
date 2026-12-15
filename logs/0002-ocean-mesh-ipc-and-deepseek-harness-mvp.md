@@ -3,7 +3,7 @@ id: 0002
 date: 2026-12-15
 title: Ocean Mesh E2E, Zero-Trust Inference Pool, Local IPC & Sandboxed Coding Harness
 status: completed
-dive_pr: pending
+dive_pr: https://github.com/CeteFall/dive/pull/1
 ---
 
 # 0002 — Ocean Mesh E2E, Zero-Trust Inference Pool, Local IPC & Sandboxed Coding Harness

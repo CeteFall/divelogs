@@ -3,7 +3,7 @@ id: 0004
 date: 2026-12-15
 title: DeepSeek Thinking-Mode Tool-Calling Protocol & GPUI Taffy Layout Hardening
 status: completed
-dive_pr: pending
+dive_pr: https://github.com/CeteFall/dive/pull/1
 ---
 
 # 0004 — DeepSeek Thinking-Mode Tool-Calling Protocol & GPUI Taffy Layout Hardening

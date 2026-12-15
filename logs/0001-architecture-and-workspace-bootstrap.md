@@ -3,7 +3,7 @@ id: 0001
 date: 2026-12-15
 title: Architecture Design & Cargo Workspace Bootstrap
 status: active
-dive_pr: pending
+dive_pr: https://github.com/CeteFall/dive/pull/1
 ---
 
 # 0001 — Architecture Design & Cargo Workspace Bootstrap

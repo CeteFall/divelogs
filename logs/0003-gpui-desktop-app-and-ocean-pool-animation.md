@@ -3,7 +3,7 @@ id: 0003
 date: 2026-12-15
 title: Native GPUI 0.3 Desktop App (T3-Inspired Workspace, Subtle/Standard Modes & Settings Tabs)
 status: completed
-dive_pr: pending
+dive_pr: https://github.com/CeteFall/dive/pull/1
 ---
 
 # 0003 — Native GPUI 0.3 Desktop App
