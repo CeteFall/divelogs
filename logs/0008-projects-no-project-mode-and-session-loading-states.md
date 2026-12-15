@@ -1,7 +1,7 @@
 # 0008 — Project Support, No-Project Mode, Fresh Launch & Session Loading States
 
 - **Date**: 2026-12-15
-- **Dive PR**: Pending
+- **Dive PR**: [CeteFall/dive#1](https://github.com/CeteFall/dive/pull/1)
 - **Status**: Implemented & Verified
 
 ## Summary

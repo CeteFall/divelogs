@@ -1,7 +1,7 @@
 # 0006 — Multi-Provider, Model, Reasoning Effort & Sandbox Mode Switching
 
 - **Date**: 2026-12-15
-- **Dive PR**: Pending
+- **Dive PR**: [CeteFall/dive#1](https://github.com/CeteFall/dive/pull/1)
 - **Status**: Implemented & Verified
 
 ## Summary
