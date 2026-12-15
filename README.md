@@ -19,6 +19,7 @@ Development logs, Architecture Decision Records (ADRs), RFCs, and milestone jour
 | [0011](logs/0011-workspace-panels-custom-keybindings-and-turn-minimap.md) | 2026-12-15 | Workspace Panels (Bottom Terminal & Git Changes), Custom Keybindings, Hover Metadata & Turn Minimap | [#1](https://github.com/CeteFall/dive/pull/1) |
 | [0012](logs/0012-composer-triggers-and-unified-model-effort-bar.md) | 2026-12-15 | Composer Triggers (`@ files`, `$ skills`, `/ commands`) & Unified Model/Effort Bar | [#1](https://github.com/CeteFall/dive/pull/1) |
 | [0013](logs/0013-sidebar-session-search-and-action-bar.md) | 2026-12-15 | Sidebar Session Search & Action Bar | [#1](https://github.com/CeteFall/dive/pull/1) |
+| [0014](logs/0014-ui-functional-audit-and-bugfixes.md) | 2026-12-15 | UI/UX Functional Audit, Live E2E Verification & Bug Fixes | [#1](https://github.com/CeteFall/dive/pull/1) |
 
 ## Conventions
 
