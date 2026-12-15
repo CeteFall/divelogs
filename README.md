@@ -14,6 +14,7 @@ Development logs, Architecture Decision Records (ADRs), RFCs, and milestone jour
 | [0006](logs/0006-model-provider-effort-and-sandbox-switching.md) | 2026-12-15 | Multi-Provider, Model, Reasoning Effort & Sandbox Mode Switching | [#1](https://github.com/CeteFall/dive/pull/1) |
 | [0007](logs/0007-realtime-streaming-and-motion-polish.md) | 2026-12-15 | Real-Time Token Streaming, Title Erase-and-Type Animation & Micro-Interactions | [#1](https://github.com/CeteFall/dive/pull/1) |
 | [0008](logs/0008-projects-no-project-mode-and-session-loading-states.md) | 2026-12-15 | Project Support, No-Project Mode, Fresh Launch & Session Loading States | [#1](https://github.com/CeteFall/dive/pull/1) |
+| [0009](logs/0009-common-provider-presets-custom-providers-and-anthropic-protocol.md) | 2026-12-15 | Common Provider Presets, Custom Providers, Anthropic Protocol & Live Model Discovery | [#1](https://github.com/CeteFall/dive/pull/1) |
 
 ## Conventions
 
