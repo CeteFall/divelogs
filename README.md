@@ -24,6 +24,7 @@ Development logs, Architecture Decision Records (ADRs), RFCs, and milestone jour
 | [0016](logs/0016-responsive-workspace-context-card.md) | 2026-12-15 | Responsive Workspace Context Card & Top-Right Panel Controls | [#1](https://github.com/CeteFall/dive/pull/1) |
 | [0017](logs/0017-t3-style-settled-sidebar-view.md) | 2026-12-16 | T3-Style Settled Sidebar View (`Working` Cards, `Settled` List & Pagination) | [#1](https://github.com/CeteFall/dive/pull/1) |
 | [0018](logs/0018-harness-reliability-briefs-and-merged-tool-groups.md) | 2026-12-16 | Harness Reliability, Unlimited Step Loop, Progress Briefs & Merged Tool Groups | [#1](https://github.com/CeteFall/dive/pull/1) |
+| [0019](logs/0019-streaming-markdown-latex-shimmer-and-left-minimap.md) | 2026-12-16 | Streaming Markdown & LaTeX Renderer, T3 Shimmer Working Stack, Left Turn Minimap & Icon-Only Actions | [#1](https://github.com/CeteFall/dive/pull/1) |
 
 ## Conventions
 
