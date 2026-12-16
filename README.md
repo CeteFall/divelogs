@@ -31,6 +31,7 @@ Development logs, Architecture Decision Records (ADRs), RFCs, and milestone jour
 | [0023](logs/0023-inline-links-side-panel-browser-and-t3-work-log-scroll.md) | 2026-12-16 | Inline Links, Integrated Side-Panel Browser & T3-Style Work Log Scroll | [#1](https://github.com/CeteFall/dive/pull/1) |
 | [0024](logs/0024-harness-gate-removal-deepseek-messages-protocol-and-background-jobs.md) | 2026-12-16 | Harness Gate Removal, DeepSeek Messages Protocol & Background Jobs | [#1](https://github.com/CeteFall/dive/pull/1) |
 | [0025](logs/0025-t3-style-new-session-project-picker-modal.md) | 2026-12-16 | T3-Style New Session Project Picker Modal (MRU Sorting & Ordered Pins) | [#1](https://github.com/CeteFall/dive/pull/1) |
+| [0026](logs/0026-trace-driven-harness-optimization-subagent-multi-edit-and-cli-diagnostics.md) | 2026-12-16 | Trace-Driven Harness Optimization: Early-Exit Sandbox, Environment Injection, Subagents, Soft Compaction, `multi_edit` & `dive trace` | [#1](https://github.com/CeteFall/dive/pull/1) |
 
 ## Conventions
 
