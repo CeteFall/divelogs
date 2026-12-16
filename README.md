@@ -28,6 +28,8 @@ Development logs, Architecture Decision Records (ADRs), RFCs, and milestone jour
 | [0020](logs/0020-real-pty-terminal-appearance-themes-and-settings-redesign.md) | 2026-12-16 | Real PTY Terminal, Appearance Themes, Font Controls, Settings Redesign & Sidebar Ergonomics | [#1](https://github.com/CeteFall/dive/pull/1) |
 | [0021](logs/0021-security-hardening-workspace-cleanup-and-streaming-ux.md) | 2026-12-16 | Security Hardening, 11-Crate Modularization & Smooth Streaming / Selection UX | [#1](https://github.com/CeteFall/dive/pull/1) |
 | [0022](logs/0022-context-compaction-parallel-tools-session-mentions-and-web-search.md) | 2026-12-16 | Context Compaction, Parallel Tool Execution, Inline `@` Session Mentions & Web Search | [#1](https://github.com/CeteFall/dive/pull/1) |
+| [0023](logs/0023-inline-links-side-panel-browser-and-t3-work-log-scroll.md) | 2026-12-16 | Inline Links, Integrated Side-Panel Browser & T3-Style Work Log Scroll | [#1](https://github.com/CeteFall/dive/pull/1) |
+| [0024](logs/0024-harness-gate-removal-deepseek-messages-protocol-and-background-jobs.md) | 2026-12-16 | Harness Gate Removal, DeepSeek Messages Protocol & Background Jobs | [#1](https://github.com/CeteFall/dive/pull/1) |
 
 ## Conventions
 
