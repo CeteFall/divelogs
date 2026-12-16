@@ -80,6 +80,10 @@ Diagnosed a 45-minute `JiegeOSBench` session trace (`43dee349`, 210 steps, 99.76
      - Added a sleek 1-line **Docked Plan Strip** directly above the composer (expands inline to full checklist, auto-hides once all tasks finish) plus subtle Topbar status pills.
      - Upgraded expanded work-log cards for `todo_write` (inline checklist card) and `subagent` / `subagent_output` (status/metrics bar + `Inspect →` action).
      - Added a **Subagent Breadcrumb Bar & Sibling Switcher** (`← Main Session / sub-N · task ▾`) with live polling, Refresh/Stop controls, and `Esc` return, reusing Dive's single-axis work-log, diff, and code-block renderer.
+   - **Follow-Up Polish & True Parallel `workspace` Subagent Fan-Out (`Run #4: 14.13m first HTTP 200 / 17.76m total, 3.74m tool wall`)**:
+     - Deduplicated the Tasks UI (removed duplicate topbar task badge, keeping only the docked composer Plan Strip & Workspace Card), auto-hid both once `done == total`, and removed noisy red `· N failed` counters from collapsed work-group headers (non-zero exploratory commands like `grep`/`pkill` no longer clutter the summary bar).
+     - Fixed a key parallel-scheduling bottleneck: added `Tool::supports_parallel_batch` (overridden to `true` on `SubagentTool` while keeping `is_read_only_call` strict for SSE speculative prefetch & dedup) so multiple sibling `mode: "workspace"` subagents execute genuinely concurrently instead of serially, multiplying effective LLM decode throughput across workers.
+     - Injected `cached_host_environment_summary()` into child subagent prompts, stepped default reasoning effort down one notch across all scoped workers (`Max -> High`, `High -> Medium`), raised default subagent step budget (`24 -> 36`, max `80`), and strengthened Coordinator + Parallel Workers decomposition guidance in the system prompt and `subagent` schema.
 
 ## Verification
 
