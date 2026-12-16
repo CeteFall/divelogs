@@ -52,7 +52,26 @@ Diagnosed a 45-minute `JiegeOSBench` session trace (`43dee349`, 210 steps, 99.76
    - **Per-Tool Accurate `ToolCompleted` Timestamps (`crates/dive-harness/src/lib.rs`)**:
      - Recorded each tool's exact `Utc::now()` completion timestamp as it finishes inside `execute_tool_batch` / `execute_parallel_run`, eliminating sibling-batch latency skew in `dive trace`.
 
+7. **Third-Round Trace Findings (`c4893147`, 15.41 min first HTTP 200 / 20.36 min full pass — 0 compactions, 99.65% KV cache hit rate)**:
+   - **Default `bash` + Standard Non-Interactive Unix Env (`crates/dive-harness/src/tools.rs`)**:
+     - Switched `run_command` shell execution on Unix to `/bin/bash` (cached via `OnceLock`, falling back to `/bin/sh`) so `set -o pipefail`, process substitution, and bash idioms work out of the box.
+     - Set standard Unix non-interactive env defaults (`NO_COLOR=1`, `PAGER=cat`, `GIT_PAGER=cat`) only when unset in the environment, avoiding brittle post-hoc output stripping while letting CLI tools suppress TTY progress bars and pagers natively.
+   - **Broader Safe Read-Only Shell Parallelism (`crates/dive-harness/src/tools.rs`)**:
+     - Safely widened `is_read_only_shell_command` to recognize `cd <dir> && ...` read-only chains and common binary/inspection utilities (`sed -n` without `-i`, `readelf`/`llvm-readelf`, `objdump`/`llvm-objdump`, `nm`/`llvm-nm`, `addr2line`, `strings`, `size`, `otool`, `lsof`, `ps`, `pgrep`, `xxd`/`hexdump`/`od`, checksum tools) while strictly rejecting redirects, `;`, `||`, single `&`, command substitution, and mutators.
+   - **Whitespace-Tolerant `edit_file` & `multi_edit` New-File Creation (`crates/dive-harness/src/tools.rs`)**:
+     - Added a unique trailing-whitespace/CRLF-normalized line-window fallback in `apply_string_replacement` (only when exact match misses and `!replace_all`, still rejecting ambiguous matches), preventing wasted retry turns from invisible whitespace drift.
+     - Allowed `multi_edit` hunks with `old_string: ""` to atomically create brand-new files (including parent directories) alongside edits in the same call.
+   - **Event-Driven Background Completion Notices & Lighter Background Subagent Reasoning (`crates/dive-sandbox/src/jobs.rs`, `crates/dive-harness/src/subagent.rs`, `crates/dive-harness/src/lib.rs`, `crates/dive-server`)**:
+     - Added `JobRegistry::take_completed_notices` and `SubagentRegistry::take_completed_notices` and wired both into `HarnessEngine` to append one-shot `[background notice]` footers to the last tool result of each batch without mutating earlier messages (100% KV-cache safe), removing blind polling cycles.
+     - Stepped default `reasoning_effort` down one notch (`Max -> High`, `High -> Medium`) for background subagents when not explicitly specified.
+   - **SSE Early Read-Only Tool Dispatch & Doom-Loop Guard (`crates/dive-llm/src/sse.rs`, `crates/dive-harness/src/lib.rs`)**:
+     - Added `StreamDelta::ToolCallReady(ToolCall)` in both OpenAI (`SseAccumulator`, fired as soon as a subsequent tool call index arrives) and Anthropic (`AnthropicSseAccumulator`, fired on `content_block_stop`).
+     - Added speculative read-only prefetching in `HarnessEngine` (strictly when `authorizer.is_none()` and `tool.is_read_only_call(&args)`), overlapping read-only tool execution with the remainder of the SSE tool-call stream and reusing completed handles in `execute_parallel_run` with zero double execution and automatic abort on stream error/cancel.
+     - Added `DoomLoopTracker` to append a single `[loop-guard]` nudge to the newest tool result after 3 consecutive identical failing tool calls, resetting on any successful file mutation.
+   - **Accurate Per-Tool Timestamps in `dive trace` (`crates/dive-cli/src/trace.rs`)**:
+     - Swapped `parse_ts` precedence to prefer `payload["timestamp"]` over SQLite batch-insert `created_at` so `dive trace` reflects true per-tool completion durations.
+
 ## Verification
 
-- `cargo fmt --check && cargo clippy --offline --workspace --all-targets -- -D warnings && cargo test --offline --workspace && cargo build --offline --workspace`: zero warnings, all workspace + UI tests passing.
-- Verified `./target/debug/dive trace` directly against the real 45-minute `JiegeOSBench` `.tar.gz` trace archive.
+- `cargo fmt --check && cargo clippy --offline --workspace --all-targets -- -D warnings && cargo test --offline --workspace && cargo build --release --offline -p dive-cli -p dive-ui`: zero warnings, all workspace + UI tests passing.
+- Verified `./target/release/dive trace` directly against archived `JiegeOSBench` `.tar.gz` traces (`43dee349`, `bf2c39cb`, `9957f689`, `c4893147`).
