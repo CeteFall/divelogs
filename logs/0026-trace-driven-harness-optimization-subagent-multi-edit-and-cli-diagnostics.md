@@ -71,6 +71,16 @@ Diagnosed a 45-minute `JiegeOSBench` session trace (`43dee349`, 210 steps, 99.76
    - **Accurate Per-Tool Timestamps in `dive trace` (`crates/dive-cli/src/trace.rs`)**:
      - Swapped `parse_ts` precedence to prefer `payload["timestamp"]` over SQLite batch-insert `created_at` so `dive trace` reflects true per-tool completion durations.
 
+8. **Tasks & Subagents Session Visibility + Breadcrumb Drill-Down (`crates/dive-proto`, `dive-store`, `dive-harness`, `dive-server`, `dive-ui`)**:
+   - **Live Subagent Telemetry & Clean Child Transcript Persistence**:
+     - Added `SubagentRunStatus`, `SubagentActivity`, `ThreadEvent::SubagentUpdated` (ignored by LLM context replay so zero KV-cache/prompt impact), `TurnStreamChunk::SubagentUpdated`, and `LocalIpcRequest::CancelSubagent`.
+     - Persisted subagent child transcripts under their own `child_thread_id` in `SqliteStore` without adding top-level `threads` rows (keeping the main sidebar clean, with cascade cleanup in `delete_thread`), while streaming real-time step/token/elapsed/activity updates and supporting live Stop cancellation.
+   - **Dive-Native Session UI (inspired by latest `deepseek-harness` `sessionPanel` / `ui-subagent` / `tool-todo`)**:
+     - Upgraded the responsive dockable/floating **Workspace Card** and right-panel **Activity** tab with collapsible **Tasks** (progress rail + `done/total` pill + 3-state Lucide icons) and **Subagents** (live status/mode/`bg` tags, telemetry, Stop button, click-to-inspect) sections that stay hidden when unused.
+     - Added a sleek 1-line **Docked Plan Strip** directly above the composer (expands inline to full checklist, auto-hides once all tasks finish) plus subtle Topbar status pills.
+     - Upgraded expanded work-log cards for `todo_write` (inline checklist card) and `subagent` / `subagent_output` (status/metrics bar + `Inspect →` action).
+     - Added a **Subagent Breadcrumb Bar & Sibling Switcher** (`← Main Session / sub-N · task ▾`) with live polling, Refresh/Stop controls, and `Esc` return, reusing Dive's single-axis work-log, diff, and code-block renderer.
+
 ## Verification
 
 - `cargo fmt --check && cargo clippy --offline --workspace --all-targets -- -D warnings && cargo test --offline --workspace && cargo build --release --offline -p dive-cli -p dive-ui`: zero warnings, all workspace + UI tests passing.
