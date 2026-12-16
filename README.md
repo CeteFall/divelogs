@@ -25,6 +25,9 @@ Development logs, Architecture Decision Records (ADRs), RFCs, and milestone jour
 | [0017](logs/0017-t3-style-settled-sidebar-view.md) | 2026-12-16 | T3-Style Settled Sidebar View (`Working` Cards, `Settled` List & Pagination) | [#1](https://github.com/CeteFall/dive/pull/1) |
 | [0018](logs/0018-harness-reliability-briefs-and-merged-tool-groups.md) | 2026-12-16 | Harness Reliability, Unlimited Step Loop, Progress Briefs & Merged Tool Groups | [#1](https://github.com/CeteFall/dive/pull/1) |
 | [0019](logs/0019-streaming-markdown-latex-shimmer-and-left-minimap.md) | 2026-12-16 | Streaming Markdown & LaTeX Renderer, T3 Shimmer Working Stack, Left Turn Minimap & Icon-Only Actions | [#1](https://github.com/CeteFall/dive/pull/1) |
+| [0020](logs/0020-real-pty-terminal-appearance-themes-and-settings-redesign.md) | 2026-12-16 | Real PTY Terminal, Appearance Themes, Font Controls, Settings Redesign & Sidebar Ergonomics | [#1](https://github.com/CeteFall/dive/pull/1) |
+| [0021](logs/0021-security-hardening-workspace-cleanup-and-streaming-ux.md) | 2026-12-16 | Security Hardening, 11-Crate Modularization & Smooth Streaming / Selection UX | [#1](https://github.com/CeteFall/dive/pull/1) |
+| [0022](logs/0022-context-compaction-parallel-tools-session-mentions-and-web-search.md) | 2026-12-16 | Context Compaction, Parallel Tool Execution, Inline `@` Session Mentions & Web Search | [#1](https://github.com/CeteFall/dive/pull/1) |
 
 ## Conventions
 
