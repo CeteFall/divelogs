@@ -36,6 +36,7 @@ Development logs, Architecture Decision Records (ADRs), RFCs, and milestone jour
 | [0028](logs/0028-unified-execution-dock-t3-ux-polish-and-harness-optimizations.md) | 2026-12-17 | Unified Execution Dock, T3-Style Autocomplete & Work-Log Polish, and General-Purpose Harness Optimizations | [#1](https://github.com/CeteFall/dive/pull/1) |
 | [0029](logs/0029-configurable-context-windows-thinking-signatures-compaction-alignment-and-task-dock-autocollapse.md) | 2026-12-17 | Configurable Context Windows, Thinking Signatures, Mainstream Compaction Alignment & Tasks Dock Auto-Collapse | [#1](https://github.com/CeteFall/dive/pull/1) |
 | [0030](logs/0030-bidirectional-acp-v1-server-and-client-support.md) | 2026-12-17 | Bidirectional ACP (Agent Client Protocol v1) Server & Client Support | [#1](https://github.com/CeteFall/dive/pull/1) |
+| [0031](logs/0031-jiegeosbench-four-way-harness-ablation-dive-acp-pi-dsh.md) | 2026-12-18 | JiegeOSBench 4-Way Harness Ablation (`dive-core` vs `dive+ACP+pi` vs `pi` vs `dsh`) | [#1](https://github.com/CeteFall/dive/pull/1) |
 
 ## Conventions
 
