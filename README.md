@@ -34,6 +34,8 @@ Development logs, Architecture Decision Records (ADRs), RFCs, and milestone jour
 | [0026](logs/0026-trace-driven-harness-optimization-subagent-multi-edit-and-cli-diagnostics.md) | 2026-12-16 | Trace-Driven Harness Optimization: Early-Exit Sandbox, Environment Injection, Subagents, Soft Compaction, `multi_edit` & `dive trace` | [#1](https://github.com/CeteFall/dive/pull/1) |
 | [0027](logs/0027-git-worktrees-file-attachments-swarm-and-general-purpose-harness-cleanup.md) | 2026-12-17 | Isolated Git Worktrees, File Attachments, `/swarm`, Incremental Todos & General-Purpose Harness Cleanup | [#1](https://github.com/CeteFall/dive/pull/1) |
 | [0028](logs/0028-unified-execution-dock-t3-ux-polish-and-harness-optimizations.md) | 2026-12-17 | Unified Execution Dock, T3-Style Autocomplete & Work-Log Polish, and General-Purpose Harness Optimizations | [#1](https://github.com/CeteFall/dive/pull/1) |
+| [0029](logs/0029-configurable-context-windows-thinking-signatures-compaction-alignment-and-task-dock-autocollapse.md) | 2026-12-17 | Configurable Context Windows, Thinking Signatures, Mainstream Compaction Alignment & Tasks Dock Auto-Collapse | [#1](https://github.com/CeteFall/dive/pull/1) |
+| [0030](logs/0030-bidirectional-acp-v1-server-and-client-support.md) | 2026-12-17 | Bidirectional ACP (Agent Client Protocol v1) Server & Client Support | [#1](https://github.com/CeteFall/dive/pull/1) |
 
 ## Conventions
 
