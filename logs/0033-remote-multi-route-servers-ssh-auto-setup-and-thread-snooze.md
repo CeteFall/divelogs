@@ -35,20 +35,20 @@ Implemented end-to-end remote `dive-server` connectivity from the GPUI desktop c
 
 4. **Layer 4 CLI & GPUI Desktop App (`dive-cli`, `dive-ui`)**:
    - `dive-cli`: Added `dive up --remote`, `--listen <ADDR>`, `--remote-token <TOKEN>` (and `DIVE_REMOTE_TOKEN` env fallback), `dive remote info`, `dive remote token`, and remote listen address reporting in `dive status`.
-   - `dive-ui/src/environments.rs`: Persistent `EnvironmentStore` (`0600` `environments.json`), live connection status & per-route RTT health tracking (`EnvironmentLiveState`, `RouteHealth`), `import_pairing_bundle`, `import_ssh_setup`, and multi-route CRUD.
-   - `dive-ui/src/ssh_setup.rs`: Zero-touch 4-step SSH setup engine supporting live progress reporting, cross-arch remote Cargo builds (`dive-cli` headless only), detached remote daemon startup, and automatic multi-route registration.
+   - `dive-ui/src/environments.rs`: Persistent `EnvironmentStore` (`0600` `environments.json`), live connection status & per-route RTT health tracking (`EnvironmentLiveState`, `RouteHealth`), `import_pairing_bundle`, explicit-only `import_ssh_setup` (strictly registers only the SSH route the user connected with — never auto-injecting unrequested LAN IPs or unconfigured Ocean P2P routes), and multi-route CRUD.
+   - `dive-ui/src/ssh_setup.rs`: Zero-touch 4-step SSH setup engine supporting live progress reporting, cross-arch remote Cargo builds (`dive-cli` headless only), detached remote daemon startup, and explicit SSH tunnel registration.
    - `dive-ui/src/ipc_client.rs`: `SshTunnelManager` (`~` identity path expansion, `StrictHostKeyChecking=accept-new`, automatic process cleanup on `Drop`), `call_env_batch`, `call_env_streaming`, `probe_route`, and priority failover across routes (with mock TCP failover & auth tests).
    - `dive-ui/src/app/{env_actions.rs, settings_envs.rs, settings.rs, overlays.rs, sidebar.rs, workspace.rs, actions.rs, helpers.rs, mod.rs}`:
-     - Sidebar environment switcher popover, per-server connection badge & route switcher, and `Servers` settings tab with live route probing/pinning/CRUD and separated `SSH (Auto-Setup)` vs `Pair URI` onboarding.
-     - `Managing Server` selector across `Providers`, `Execution`/`Projects`, `Mesh`, and `Access` settings tabs, plus `Push to All Connected` provider sync.
+     - T3-inspired low-chrome `Environments` settings view: single hairline-divided `SettingsGroup` list, compact `EnvironmentRow` (`Use`, on/off switch, floating `⋯` action menu), folded-by-default inline `Routes ▸` drawer with flat priority-ordered rows (`↑`/`↓`/`×`) and `+ Add route`, and focused `Add Environment` (`SSH` | `Remote link`) / `Add a route to …` / `Edit` modal dialog.
+     - Quiet segmented `Environment` switcher strip across `Providers`, `Execution`/`Projects`, `Mesh`, and `Access` settings tabs, plus `Push to All Connected` provider sync.
      - Unified `[Clock]` + `[✓ Settle]` hover action controls on thread cards, Snooze preset popover, collapsible `Snoozed` sidebar shelf, and automatic wake-up sweep.
 
 ## Verification
 
-- `cargo test --workspace`: All unit and integration tests passing across all 12 crates with 0 warnings, including:
+- `cargo test -p dive-server -p dive-ui` & `cargo test --workspace`: All unit and integration tests passing with 0 warnings, including:
   - `dive-proto`: `dive-env://` pairing URI round-trip & route ordering tests.
   - `dive-auth`: constant-time token comparison & persisted `0600` token tests.
   - `dive-store`: thread snooze persistence, migration & settle/pin unsnooze tests.
-  - `dive-server`: `remote_tcp_requires_auth_and_manages_providers_and_p2p_control_acl`.
-  - `dive-ui`: 25/25 passing (including `environments`, `ssh_setup`, and mock TCP multi-route failover/auth tests).
+  - `dive-server`: `remote_tcp_requires_auth_and_manages_providers_and_p2p_control_acl` (verifying no unconfigured Ocean P2P route is emitted when `islands` is empty) + 3 `ocean_e2e` integration tests.
+  - `dive-ui`: 26/26 passing (including `environments`, `import_ssh_setup_registers_only_explicit_ssh_route`, `ssh_setup`, and mock TCP multi-route failover/auth tests).
 - `cargo build -p dive-cli -p dive-ui`: Compiled cleanly with 0 warnings.
