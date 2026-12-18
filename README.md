@@ -38,6 +38,7 @@ Development logs, Architecture Decision Records (ADRs), RFCs, and milestone jour
 | [0030](logs/0030-bidirectional-acp-v1-server-and-client-support.md) | 2026-12-17 | Bidirectional ACP (Agent Client Protocol v1) Server & Client Support | [#1](https://github.com/CeteFall/dive/pull/1) |
 | [0031](logs/0031-jiegeosbench-four-way-harness-ablation-dive-acp-pi-dsh.md) | 2026-12-18 | JiegeOSBench 4-Way Harness Ablation (`dive-core` vs `dive+ACP+pi` vs `pi` vs `dsh`) | [#1](https://github.com/CeteFall/dive/pull/1) |
 | [0032](logs/0032-openai-responses-api-encrypted-reasoning-cache-and-astra63-ablation.md) | 2026-12-18 | OpenAI Responses API (`/v1/responses`), Developer-Role KV Caching, Subagent Lifecycle & `gpt-6.3-astra` 11-Run 4-Harness Ablation | [#1](https://github.com/CeteFall/dive/pull/1) |
+| [0033](logs/0033-remote-multi-route-servers-ssh-auto-setup-and-thread-snooze.md) | 2026-12-18 | Remote Multi-Route Servers, Zero-Touch SSH Auto-Setup, Centralized Multi-Server Settings & Thread Snooze | [#1](https://github.com/CeteFall/dive/pull/1) |
 
 ## Conventions
 
