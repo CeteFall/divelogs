@@ -37,7 +37,7 @@ Development logs, Architecture Decision Records (ADRs), RFCs, and milestone jour
 | [0029](logs/0029-configurable-context-windows-thinking-signatures-compaction-alignment-and-task-dock-autocollapse.md) | 2026-12-17 | Configurable Context Windows, Thinking Signatures, Mainstream Compaction Alignment & Tasks Dock Auto-Collapse | [#1](https://github.com/CeteFall/dive/pull/1) |
 | [0030](logs/0030-bidirectional-acp-v1-server-and-client-support.md) | 2026-12-17 | Bidirectional ACP (Agent Client Protocol v1) Server & Client Support | [#1](https://github.com/CeteFall/dive/pull/1) |
 | [0031](logs/0031-jiegeosbench-four-way-harness-ablation-dive-acp-pi-dsh.md) | 2026-12-18 | JiegeOSBench 4-Way Harness Ablation (`dive-core` vs `dive+ACP+pi` vs `pi` vs `dsh`) | [#1](https://github.com/CeteFall/dive/pull/1) |
-| [0032](logs/0032-openai-responses-api-encrypted-reasoning-cache-and-astra63-ablation.md) | 2026-12-18 | OpenAI Responses API (`/v1/responses`), Developer-Role KV Caching, Subagent Lifecycle & `gpt-6.3-astra` 9-Run Ablation | [#1](https://github.com/CeteFall/dive/pull/1) |
+| [0032](logs/0032-openai-responses-api-encrypted-reasoning-cache-and-astra63-ablation.md) | 2026-12-18 | OpenAI Responses API (`/v1/responses`), Developer-Role KV Caching, Subagent Lifecycle & `gpt-6.3-astra` 11-Run 4-Harness Ablation | [#1](https://github.com/CeteFall/dive/pull/1) |
 
 ## Conventions
 

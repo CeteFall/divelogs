@@ -1,20 +1,21 @@
-# 0032 — OpenAI Responses API (`/v1/responses`), Developer-Role KV Caching, Subagent Lifecycle & `gpt-6.3-astra` 9-Run Ablation
+# 0032 — OpenAI Responses API (`/v1/responses`), Developer-Role KV Caching, Subagent Lifecycle & `gpt-6.3-astra` 11-Run 4-Harness Ablation
 
 - **Date**: 2026-12-18
 - **Dive PR**: [CeteFall/dive#1](https://github.com/CeteFall/dive/pull/1)
 - **Divelogs PR**: [CeteFall/divelogs#1](https://github.com/CeteFall/divelogs/pull/1)
 - **Status**: Completed
-- **Archived Dataset**: `/tmp/jiegeosbench-astra63-20261218/report/jiegeosbench-astra63-all8-20261218.tar.gz` (plus `opt2-r1-C`)
+- **Archived Dataset**: `/tmp/jiegeosbench-astra63-20261218/report/` (`complete_comparison.html`, `dsh_four_way_comparison.html`, `jiegeosbench-astra63-all8-20261218.tar.gz`, plus `opt2-r1-C`, `dsh-r1`, `dsh-r2`)
 
 ## Motivation
 
-Following the 4-way `deepseek-flash` ablation in [`0031`](0031-jiegeosbench-four-way-harness-ablation-dive-acp-pi-dsh.md) (where all 4 harnesses hit the same `12:24–14:34` single-stream decode floor with `0` subagent calls), we ran a strictly isolated, counterbalanced 3-arm × 2-round ablation on **JiegeOSBench** switching the unified ModelHub model to **`gpt-6.3-astra (medium)`**:
+Following the 4-way `deepseek-flash` ablation in [`0031`](0031-jiegeosbench-four-way-harness-ablation-dive-acp-pi-dsh.md) (where all 4 harnesses hit the same `12:24–14:34` single-stream decode floor with `0` subagent calls), we ran a strictly isolated, counterbalanced 4-harness ablation on **JiegeOSBench** switching the unified ModelHub model to **`gpt-6.3-astra (medium)`**:
 
 - **Arm A**: `dive + ACP + codex` (`dive-server` → `dive-acp` → `@agentclientprotocol/codex-acp` v2.16.1 → `codex` 0.178.0, `/v1/responses`)
 - **Arm B**: `codex` direct (`codex exec --json`, `/v1/responses`)
-- **Arm C**: `dive-core` (initially `/v1/chat/completions`, then upgraded to native `/v1/responses` + general-purpose lifecycle fixes)
+- **Arm C**: `dive-core` (baseline `/v1/chat/completions`, then P0+P1 `/v1/responses`, then final `input[0]` `developer`-role cache + lifecycle)
+- **Arm D**: `@deepseek-ai/dsh@0.3.0-rc.4` headless (`dsh-llm-pi-ai` `/v1/responses`, isolated `DSH_HOME`)
 
-All runs executed in isolated per-run directories (`--data-dir`, ephemeral `CODEX_HOME` without personal `auth.json`/plugins/MCP, local transparent HTTP/SSE telemetry proxy forwarding strictly to `https://llm.modelhub.online/v1`, verified `isolation_ok: true` with zero edits to `~/.codex` or `.dive`).
+All runs executed in isolated per-run directories (`--data-dir`, ephemeral `CODEX_HOME` without personal `auth.json`/plugins/MCP, ephemeral `DSH_HOME`, local transparent HTTP/SSE telemetry proxy forwarding strictly to `https://llm.modelhub.online/v1`, verified `isolation_ok: true` with zero edits to `~/.codex`, `~/.dsh`, or `.dive`).
 
 ## Key Diagnostic Findings (Baseline 6 Runs)
 
@@ -47,24 +48,28 @@ All runs executed in isolated per-run directories (`--data-dir`, ephemeral `CODE
    - Refined `build_agent_system_prompt` (`dive-server/src/lib.rs`) with general-purpose selective subagent guidance, no ceremony-only post-verification turns, and concise final responses.
    - Wired `ProviderProtocol::OpenAiResponses` in `dive-cli` (`CliProtocol::OpenaiResponses`) and `dive-ui` (`settings.rs` badge & `actions.rs` placeholder).
 
-## Before vs After Results (9 Isolated Runs, `gpt-6.3-astra medium`)
+## Before vs After Results (11 Isolated Runs across 4 Harnesses, `gpt-6.3-astra medium`)
 
-| Run | Harness & Protocol | First 200 (`M5`) | Total (`M6`) | Post-200 Tail | Final Answer | TTFT Med | Tool Wall | Out Tok | Warm Cache% | `prev_in - c` | Subagents | Tool Err |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `r1-C` | `dive-core` baseline (`/chat`) | `07:42.1` | `10:57.0` | `03:14.9` | `2018t / 76.9s` | `19.9s` | `6.6s` | 16,948 | 82.8% | lag/miss | 2 | 0/59 |
-| `r2-C` | `dive-core` baseline (`/chat`) | `09:09.5` | `12:35.7` | `03:26.2` | `1613t / 57.3s` | `21.1s` | `4.8s` | 29,492 | 83.0% | lag/miss | 2 | 0/74 |
-| `opt-r1-C` | `dive-core` P0+P1 (`/responses` top `instructions`) | `06:54.2` | `07:25.5` | **`00:31.2`** | `322t / 9.2s` | `7.1s` | `2.9s` | 17,343 | 84.3% (main 88.3%) | `701` | 1 | 0/66 |
-| `opt-r2-C` | `dive-core` P0+P1 (`/responses` top `instructions`) | `07:44.3` | `10:04.8` | `02:20.5` | `315t / 10.2s` | `8.7s` | **`1.8s`** | 19,993 | 88.4% (main 88.9%) | `701` | 1 | 0/70 |
-| **`opt2-r1-C`** | **`dive-core` final (`input[0]` `developer` + lifecycle)** | **`04:40.4`** | **`06:24.5`** | `01:44.1` | **`330t / 11.6s`** | **`4.5s`** | `11.8s` | **`15,226`** | **`95.4%` (peak `98.5%`)** | **`3`** | 0 | **0/79** |
-| `r1-A` | `dive+ACP+codex` (slow pool) | `08:19.3` | `11:07.2` | `02:47.9` | `284t / 23.1s` | `11.7s` | `19.0s` | 9,325 | 95.7% | `3` | 0 | 2/27 |
-| `r2-A` | `dive+ACP+codex` (slow pool) | `07:25.5` | `09:56.9` | `02:31.4` | `376t / 19.0s` | `9.9s` | `18.3s` | 10,297 | 95.9% | `3` | 0 | 6/27 |
-| `r1-B` | `codex` direct (fast pool) | `02:33.9` | `03:53.8` | `01:20.0` | `415t / 7.7s` | `3.1s` | `22.4s` | 11,286 | 94.8% | `3` | 0 | 0/21 |
-| `r2-B` | `codex` direct (fast pool) | `02:39.5` | `03:28.5` | `00:49.0` | `329t / 7.6s` | `2.8s` | `10.6s` | 10,068 | 95.2% | `3` | 0 | 2/24 |
+| Run | Harness & Protocol | First 200 (`M5`) | Total (`M6`) | Post-200 Tail | Final Answer | TTFT Med | Tool Wall | Out Tok | Warm Cache% | `prev_in - c` | Subagents (Conc) | Tool Err | Kernel LOC |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `r1-C` | `dive-core` baseline (`/chat`) | `07:42.1` | `10:57.0` | `03:14.9` | `2018t / 76.9s` | `19.9s` | `6.6s` | 16,948 | 82.8% | lag/miss | 2 (`1.65×`) | 0/59 | 994 |
+| `r2-C` | `dive-core` baseline (`/chat`) | `09:09.5` | `12:35.7` | `03:26.2` | `1613t / 57.3s` | `21.1s` | `4.8s` | 29,492 | 83.0% | lag/miss | 2 (`2.01×`) | 0/74 | 1,274 |
+| `opt-r1-C` | `dive-core` P0+P1 (`/responses` top `instructions`) | `06:54.2` | `07:25.5` | **`00:31.2`** | `322t / 9.2s` | `7.1s` | `2.9s` | 17,343 | 84.3% (main 88.3%) | `701` | 1 (`1.77×`) | 0/66 | 1,134 |
+| `opt-r2-C` | `dive-core` P0+P1 (`/responses` top `instructions`) | `07:44.3` | `10:04.8` | `02:20.5` | `315t / 10.2s` | `8.7s` | **`1.8s`** | 19,993 | 88.4% (main 88.9%) | `701` | 1 (`1.75×`) | 0/70 | 1,208 |
+| **`opt2-r1-C`** | **`dive-core` final (`input[0]` `developer` + lifecycle)** | **`04:40.4`** | **`06:24.5`** | `01:44.1` | **`330t / 11.6s`** | **`4.5s`** | `11.8s` | **`15,226`** | **`95.4%` (peak `98.5%`)** | **`3`** | 0 (`1.00×`) | **0/79** | 1,051 |
+| `r1-A` | `dive+ACP+codex` (slow pool) | `08:19.3` | `11:07.2` | `02:47.9` | `284t / 23.1s` | `11.7s` | `19.0s` | 9,325 | 95.7% | `3` | 0 (`1.00×`) | 2/27 | 745 |
+| `r2-A` | `dive+ACP+codex` (slow pool) | `07:25.5` | `09:56.9` | `02:31.4` | `376t / 19.0s` | `9.9s` | `18.3s` | 10,297 | 95.9% | `3` | 0 (`1.00×`) | 6/27 | 853 |
+| `r1-B` | `codex` direct (fast pool) | `02:33.9` | `03:53.8` | `01:20.0` | `415t / 7.7s` | `3.1s` | `22.4s` | 11,286 | 94.8% | `3` | 0 (`1.00×`) | 0/21 | 973 |
+| `r2-B` | `codex` direct (fast pool) | `02:39.5` | `03:28.5` | `00:49.0` | `329t / 7.6s` | `2.8s` | `10.6s` | 10,068 | 95.2% | `3` | 0 (`1.00×`) | 2/24 | 819 |
+| `dsh-r1` | `@deepseek-ai/dsh 0.3.0-rc.4` (`/responses`) | `03:52.7` | `07:13.3` | `03:20.5` | `832t / 15.1s` | `3.7s` | `4.7s` | 43,146 | 92.9% | `3` | 3 (`2.35×`) | 1/43 | 2,595 |
+| `dsh-r2` | `@deepseek-ai/dsh 0.3.0-rc.4` (`/responses`) | `06:11.8` | `10:11.0` | `03:59.2` | `1154t / 29.0s` | `4.1s` | `8.2s` | 29,940 | 95.4% | `3` | 2 (`1.53×`) | 1/68 | 1,631 |
 
 ### Impact Summary
 
-- **KV Cache Miss Eliminated (`701 → 3` tokens/step)**: Moving `system_prompt` into `input[0]` (`role: "developer"`) lifted `dive-core` warm KV cache hit rate from `82.8% → 88.4% → 95.4%` (peaking at `98.5%`), matching Codex (`94.8–95.9%`).
-- **Nearly 2× Real Wall-Clock Speedup on `dive-core`**: Total completion time dropped from `11:46` baseline mean (`10:57 / 12:36`) to **`06:24.5`** (`M5: 04:40.4`), median TTFT dropped **4.5×** (`20.5s → 4.5s`), final answer dropped **82%** (`1,816 → 330` tokens), and tool reliability remained **`348/348` (0 errors)** across all 5 `dive-core` runs.
+- **KV Cache Miss Eliminated (`701 → 3` tokens/step)**: Moving `system_prompt` into `input[0]` (`role: "developer"`) lifted `dive-core` warm KV cache hit rate from `82.8% → 88.4% → 95.4%` (peaking at `98.5%`), matching Codex (`94.8–95.9%`) and `dsh` (`92.9–95.4%`).
+- **Nearly 2× Real Wall-Clock Speedup on `dive-core`, Outperforming Latest `dsh 0.3.0-rc.4` on Same Model**: Total completion time dropped from `11:46` baseline mean (`10:57 / 12:36`) to **`06:24.5`** (`M5: 04:40.4`), beating both `dsh 0.3.0-rc.4` runs (`07:13.3 / 10:11.0`, mean `08:42`) at ~40% of `dsh`'s output token volume (`15.2K` vs `36.5K` mean) and 2.5× fewer LLM calls (`40` vs `100–105`).
+- **`dsh 0.3.0-rc.4` Multi-Agent Orchestration Tradeoff**: Unlike `deepseek-flash` (0 subagent calls in `0031`), `gpt-6.3-astra` activated `dsh`'s full 23-tool suite (`create_goal`, `2–3` concurrent subagents achieving `2.35×` concurrency and `03:52.7` first HTTP 200 on Run 1, `8–10` `send_message` calls, `12–16` `todo_write`, `7–9` `apply_patch`), producing thicker kernels (`1,631–2,595` LOC) at the cost of `3.4×` Codex's output volume and a `03:21–03:59` post-200 tail.
+- **Tool Reliability**: Across all 5 `dive-core` runs, Dive achieved **`348/348` (0.0% tool errors)** vs `1/43` & `1/68` on `dsh` and `0–6` on Codex.
 
 ## Verification
 
